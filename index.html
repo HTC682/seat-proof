@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'">
+<title>Seat Proof · Workshop planner</title>
+<link rel="stylesheet" href="style.css">
+<header><h1><i aria-hidden="true"></i>Seat Proof</h1><small>Offline workshop planner</small>
+<button id="example">Load example</button><button class="blue" id="save">Save report ↓</button></header>
+<main>
+<form id="input">
+<h2>Workshops</h2>
+<label for="rooms">Name and available seats, one per line</label>
+<textarea id="rooms" spellcheck="false" rows="4">Clay: 2
+Print: 1
+Bookbinding: 3
+Indigo: 2</textarea>
+<div id="usage" aria-label="Filled seats by workshop"></div>
+<h2>People</h2>
+<label for="people">List acceptable workshops, favorite first</label>
+<textarea id="people" spellcheck="false" rows="9">Mina: Clay, Print
+Theo: Clay
+River: Print
+Ash: Clay, Print
+Nico: Clay, Bookbinding
+Jin: Bookbinding
+Ari: Indigo
+Quinn: Indigo, Bookbinding</textarea>
+<p>Up to 200 people and 24 workshops. Names stay on this device. Changes update the plan immediately.</p>
+</form>
+<section aria-label="Plan">
+<div id="status" role="status"></div>
+<div id="proof"><h2 id="claim"></h2><p id="why"></p><p id="steps"></p>
+<button id="preview" class="blue">Preview changes</button></div>
+<button id="undo" hidden>↶ Undo changes</button>
+<div id="list"><h2>Seat plan</h2>
+<table><thead><tr><th>Person</th><th>Workshop</th><th>Choice</th></tr></thead><tbody></tbody></table></div>
+</section></main>
+<footer>Seats people only in workshops they listed. Maximizes attendance, then avoids the lowest ranks first.</footer>
+<script src="solver.js"></script><script src="repair.js"></script><script src="app.js"></script>
+</html>
