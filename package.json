@@ -1,1 +1,1 @@
-{"name":"seat-proof","private":true,"type":"commonjs","scripts":{"test":"node --test solver.test.js"}}
+{"name":"seat-proof","private":true,"type":"commonjs","scripts":{"test":"node --test"}}
